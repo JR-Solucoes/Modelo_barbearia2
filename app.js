@@ -84,7 +84,7 @@ function enviarWhats(msg) {
   $("demoMsg").textContent = msg;
   $("demo").showModal();
 }
-$("fone").onclick = () => enviarWhats("Olá! Quero agendar um horário.");
+$("fone").onclick = $("whats").onclick = () => enviarWhats("Olá! Quero agendar um horário.");
 $("form").onsubmit = e => {
   e.preventDefault();
   if (!escolhidos.size) return $("aviso").textContent = "Sua comanda está vazia. Marque pelo menos um serviço acima.";
