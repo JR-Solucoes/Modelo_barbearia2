@@ -4,7 +4,7 @@ Site demonstrativo com marca e dados fictícios ("Pente Zero"). Não precisa ins
 
 ## Personalizar para um cliente
 
-1. `config.js`: nome, WhatsApp, endereço, horários, serviços, preços e equipe.
+1. `config.js`: nome, WhatsApp, endereço, horários, feriados e folgas, serviços, preços e equipe.
 2. `img/logo.svg`: logo (também é o ícone da aba).
 3. `img/*.jpg`: troque as fotos mantendo os mesmos nomes.
 4. `style.css`: cores em `:root`, no início do arquivo.

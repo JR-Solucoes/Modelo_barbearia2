@@ -11,7 +11,9 @@ $("ano").textContent = new Date().getFullYear();
 // ---- Horários e mapa ----
 const agora = new Date();
 const minAgora = agora.getHours() * 60 + agora.getMinutes();
-const hoje = CONFIG.horarios[agora.getDay()];
+// Expediente de uma data, ou null se for dia fechado ou folga
+const expediente = d => CONFIG.folgas.includes(d.toLocaleDateString("sv-SE")) ? null : CONFIG.horarios[d.getDay()];
+const hoje = expediente(agora);
 const aberto = hoje && minAgora >= minutos(hoje[0]) && minAgora < minutos(hoje[1]);
 $("status").textContent = aberto ? `Aberto até ${hoje[1]}` : "Fechado agora";
 $("status").classList.toggle("aberto", !!aberto);
@@ -60,7 +62,7 @@ $("cards").onclick = e => {
 const opcoes = (nome, itens) => itens.map(([v, t], i) => `<label><input type="radio" name="${nome}" value="${v}" ${i ? "" : "checked"}><span>${t}</span></label>`).join("");
 $("optBarbeiro").innerHTML = opcoes("barbeiro", [["Sem preferência", "Sem preferência"], ...CONFIG.equipe.map(p => [p.nome, p.nome])]);
 function horasDoDia(d) {
-  const h = CONFIG.horarios[d.getDay()];
+  const h = expediente(d);
   if (!h) return [];
   const r = [];
   for (let m = minutos(h[0]); m < minutos(h[1]); m += 60)
@@ -68,7 +70,7 @@ function horasDoDia(d) {
   return r;
 }
 const dias = [];
-for (let i = 0; i < 14 && dias.length < 6; i++) {
+for (let i = 0; i < 60 && dias.length < 6; i++) {
   const d = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() + i);
   if (horasDoDia(d).length) dias.push(d);
 }

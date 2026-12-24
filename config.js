@@ -25,6 +25,8 @@ const CONFIG = {
     ["09:00", "20:00"], // sexta
     ["08:00", "18:00"], // sábado
   ],
+  // Feriados e folgas (AAAA-MM-DD): não aparecem no agendamento
+  folgas: ["2026-12-25", "2027-01-01"],
 
   // Do mesmo "grupo", o cliente só pode escolher um (ex.: um tipo de corte)
   servicos: [
