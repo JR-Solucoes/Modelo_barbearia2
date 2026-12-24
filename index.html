@@ -9,13 +9,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
   <header class="top">
     <a class="brand" href="#inicio"><img src="img/logo.svg" alt="" width="40" height="40" /><span data-t="nome"></span></a>
     <nav aria-label="Principal">
-      <a href="#pente">Pentes</a><a href="#servicos">Serviços</a><a href="#equipe">Equipe</a><a href="#local">Onde fica</a>
+      <a href="#servicos">Serviços</a><a href="#equipe">Equipe</a><a href="#local">Onde fica</a>
     </nav>
     <p class="status" id="status"></p>
   </header>
@@ -24,30 +24,14 @@
     <section class="hero" id="inicio">
       <div class="hero-text">
         <h1>Seu cabelo na altura certa.</h1>
-        <p>Escolha o pente, monte sua comanda e chegue com tudo combinado. Barbearia no <span data-t="bairro"></span>, <span data-t="cidade"></span>.</p>
+        <p>Escolha os serviços, monte sua comanda e chegue com tudo combinado. Barbearia no <span data-t="bairro"></span>, <span data-t="cidade"></span>.</p>
         <div class="actions">
           <a class="btn btn-white" href="#servicos">Montar minha comanda</a>
-          <a class="link" href="#pente">Não sei qual pente usar</a>
+          <a class="link" href="#equipe">Conhecer a equipe</a>
         </div>
       </div>
       <img class="hero-img" src="img/capa.jpg" alt="Barbeiro passando a máquina na nuca de um cliente" />
       <div class="pole" aria-hidden="true"></div>
-    </section>
-
-    <section class="pente wrap" id="pente">
-      <div class="pente-head">
-        <h2>Qual é o seu pente?</h2>
-        <p>O número da máquina define o comprimento que fica. Toque para comparar.</p>
-      </div>
-      <div class="pente-tabs" id="penteTabs" role="group" aria-label="Número do pente"></div>
-      <div class="pente-view">
-        <div class="hair" id="hair" aria-hidden="true"></div>
-        <div class="pente-info" aria-live="polite">
-          <p class="mm" id="mm"></p>
-          <p id="penteTexto"></p>
-          <button class="btn btn-blue" id="usarPente" type="button"></button>
-        </div>
-      </div>
     </section>
 
     <section class="servicos" id="servicos">
@@ -115,7 +99,7 @@
     <form method="dialog"><button class="btn btn-blue">Entendi</button></form>
   </dialog>
 
-  <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="config.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>

@@ -36,15 +36,6 @@ const CONFIG = {
     { nome: "Sobrancelha", preco: 15, min: 10, desc: "Limpeza na navalha ou pinça" },
     { nome: "Hidratação", preco: 25, min: 15, desc: "Cabelo ou barba, com massagem" },
   ],
-  servicoDoPente: "Só máquina", // entra na comanda quando o cliente escolhe um pente
-
-  pentes: [
-    { n: 0, mm: 0.5, texto: "Quase na pele. É de onde sai todo degradê." },
-    { n: 1, mm: 3, texto: "Bem curto, com uma sombra de cabelo. Prático no calor." },
-    { n: 2, mm: 6, texto: "O curto de todo dia. Combina com barba cheia." },
-    { n: 3, mm: 10, texto: "Curto com volume. Disfarça falhas e entradas." },
-    { n: 4, mm: 13, texto: "O mais longo na máquina. Já dá para pentear com os dedos." },
-  ],
 
   equipe: [
     { nome: "Caio", faz: "Cabelo crespo e cacheado", foto: "img/caio.jpg" },

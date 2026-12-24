@@ -49,22 +49,6 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.5rem); }
 .link { font-weight: 600; text-underline-offset: 5px; }
 .pole { grid-column: 1 / -1; height: 18px; background: repeating-linear-gradient(115deg, #fff 0 26px, var(--vermelho) 26px 52px, #fff 52px 78px, var(--azul-escuro) 78px 104px); }
 
-/* Pentes */
-.pente { padding: 100px 0; }
-.pente-head { display: flex; justify-content: space-between; align-items: end; gap: 20px 60px; flex-wrap: wrap; }
-.pente-head p { color: var(--cinza); max-width: 24em; }
-.pente-tabs { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: 40px; border: 2px solid var(--tinta); border-radius: 14px 14px 0 0; overflow: hidden; }
-.pente-tabs button { background: #fff; border: 0; padding: 14px 0; font-size: clamp(1.8rem, 5vw, 3.4rem); font-weight: 900; font-stretch: 125%; line-height: 1; cursor: pointer; }
-.pente-tabs button + button { border-left: 2px solid var(--tinta); }
-.pente-tabs button:hover { background: var(--gelo); }
-.pente-tabs button[aria-pressed=true] { background: var(--tinta); color: #fff; }
-.pente-tabs button:focus-visible { outline-offset: -6px; }
-.pente-view { display: grid; grid-template-columns: 1.4fr 1fr; background: var(--gelo); border-radius: 0 0 14px 14px; overflow: hidden; }
-.hair { height: 300px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 28px; border-bottom: 34px solid #c98f6b; }
-.hair i { width: 4px; border-radius: 4px 4px 0 0; background: var(--tinta); transform-origin: bottom; transition: height .45s cubic-bezier(.2, .9, .3, 1); }
-.pente-info { padding: 34px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; }
-.mm { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 900; font-stretch: 125%; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-
 /* Serviços e comanda */
 .servicos { background: var(--gelo); padding: 100px 0; }
 .serv-grid { display: grid; grid-template-columns: 1fr 360px; gap: 64px; align-items: start; }
@@ -80,8 +64,7 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.5rem); }
 .comanda { position: sticky; top: 100px; background: #fff; border-radius: 14px; padding: 28px; border-top: 10px solid var(--vermelho); }
 .comanda h3 { font-size: 1.35rem; margin-bottom: 18px; }
 .comanda li { display: flex; justify-content: space-between; gap: 14px; padding: 7px 0; }
-.comanda li.vazio, .comanda li.det { color: var(--cinza); }
-.comanda li.det { padding-top: 0; font-size: .92rem; }
+.comanda li.vazio { color: var(--cinza); }
 .total { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px dashed var(--linha); margin: 16px 0 20px; padding-top: 16px; }
 .total strong { font-size: 2rem; font-weight: 900; font-stretch: 115%; font-variant-numeric: tabular-nums; }
 .comanda .btn { display: block; }
@@ -139,14 +122,11 @@ dialog .btn { width: 100%; }
 @media (max-width: 900px) {
   .top { gap: 14px; justify-content: space-between; }
   .top nav { display: none; }
-  .hero, .serv-grid, .local, .pente-view { grid-template-columns: 1fr; }
+  .hero, .serv-grid, .local { grid-template-columns: 1fr; }
   .hero-text { padding: 48px 20px; }
   .hero-img { height: 52vh; min-height: 300px; }
-  .pente, .servicos, .equipe, .agendar, .local { padding: 68px 0; }
+  .servicos, .equipe, .agendar, .local { padding: 68px 0; }
   .serv-grid, .local { gap: 36px; }
-  .hair { height: 220px; padding: 0 16px; }
-  .hair i { width: 3px; }
-  .pente-info { padding: 26px 22px; }
   .comanda { position: static; }
   .cards { grid-template-columns: 1fr; gap: 28px; }
   .card { display: grid; grid-template-columns: 130px 1fr; column-gap: 18px; align-items: center; }

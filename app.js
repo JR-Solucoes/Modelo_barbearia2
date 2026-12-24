@@ -23,29 +23,6 @@ const mapa = encodeURIComponent(CONFIG.mapa);
 $("mapLink").href = `https://www.google.com/maps/search/?api=1&query=${mapa}`;
 $("mapFrame").src = `https://www.google.com/maps?q=${mapa}&output=embed`;
 
-// ---- Pentes ----
-let penteAtual = CONFIG.pentes[2] || CONFIG.pentes[0];
-let penteEscolhido = null;
-const maiorMm = Math.max(...CONFIG.pentes.map(p => p.mm));
-$("hair").innerHTML = "<i></i>".repeat(44);
-$("penteTabs").innerHTML = CONFIG.pentes.map((p, i) => `<button type="button" data-i="${i}" aria-label="Pente ${p.n}">${p.n}</button>`).join("");
-function mostrarPente(p) {
-  penteAtual = p;
-  [...$("penteTabs").children].forEach((b, i) => b.setAttribute("aria-pressed", CONFIG.pentes[i] === p));
-  // Pequena variação entre os fios, para parecer cabelo
-  [...$("hair").children].forEach((f, i) => f.style.height = `${p.mm / maiorMm * (82 + (i * 7 % 5) * 3)}%`);
-  $("mm").textContent = `${String(p.mm).replace(".", ",")} mm`;
-  $("penteTexto").textContent = p.texto;
-  $("usarPente").textContent = `Quero o pente ${p.n}`;
-}
-$("penteTabs").onclick = e => { const b = e.target.closest("button"); if (b) mostrarPente(CONFIG.pentes[b.dataset.i]); };
-mostrarPente(penteAtual);
-$("usarPente").onclick = () => {
-  penteEscolhido = penteAtual;
-  marcar(CONFIG.servicos.findIndex(s => s.nome === CONFIG.servicoDoPente), true);
-  $("servicos").scrollIntoView();
-};
-
 // ---- Serviços e comanda ----
 const escolhidos = new Set();
 $("lista").innerHTML = CONFIG.servicos.map((s, i) => `<li><label><input type="checkbox" value="${i}"><span><b>${s.nome}</b><small>${s.desc} · ${tempo(s.min)}</small></span><span class="preco">${reais(s.preco)}</span></label></li>`).join("");
@@ -59,10 +36,9 @@ function marcar(i, sim) {
 $("lista").onchange = e => marcar(+e.target.value, e.target.checked);
 const lista = () => [...escolhidos].sort((a, b) => a - b).map(i => CONFIG.servicos[i]);
 const soma = campo => lista().reduce((t, s) => t + s[campo], 0);
-const comPente = s => penteEscolhido && s.nome === CONFIG.servicoDoPente;
 function atualizar() {
   $("lista").querySelectorAll("input").forEach(c => c.checked = escolhidos.has(+c.value));
-  $("itens").innerHTML = lista().map(s => `<li><span>${s.nome}</span><span>${reais(s.preco)}</span></li>` + (comPente(s) ? `<li class="det">Pente ${penteEscolhido.n}</li>` : "")).join("") || `<li class="vazio">Marque um serviço para começar.</li>`;
+  $("itens").innerHTML = lista().map(s => `<li><span>${s.nome}</span><span>${reais(s.preco)}</span></li>`).join("") || `<li class="vazio">Marque um serviço para começar.</li>`;
   $("total").textContent = reais(soma("preco"));
   $("tempo").textContent = escolhidos.size ? tempo(soma("min")) : "Total";
   $("barra").hidden = !escolhidos.size;
@@ -115,7 +91,7 @@ $("form").onsubmit = e => {
   const f = new FormData(e.target);
   enviarWhats([
     `Olá! Sou ${$("nome").value.trim()} e quero agendar:`,
-    ...lista().map(s => `- ${s.nome}${comPente(s) ? ` (pente ${penteEscolhido.n})` : ""}: ${reais(s.preco)}`),
+    ...lista().map(s => `- ${s.nome}: ${reais(s.preco)}`),
     `Total: ${reais(soma("preco"))} (${tempo(soma("min"))})`,
     `Barbeiro: ${f.get("barbeiro")}`,
     `Dia: ${rotulo(dias[f.get("dia")])}, às ${f.get("hora")}`,
