@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pente Zero Barbearia</title>
+  <meta name="description" content="Pente Zero Barbearia. Monte seu atendimento, veja o total e agende pelo WhatsApp." />
+  <link rel="icon" type="image/svg+xml" href="img/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#inicio"><img src="img/logo.svg" alt="" width="40" height="40" /><span data-t="nome"></span></a>
+    <nav aria-label="Principal">
+      <a href="#pente">Pentes</a><a href="#servicos">Serviços</a><a href="#equipe">Equipe</a><a href="#local">Onde fica</a>
+    </nav>
+    <p class="status" id="status"></p>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-text">
+        <h1>Seu cabelo na altura certa.</h1>
+        <p>Escolha o pente, monte sua comanda e chegue com tudo combinado. Barbearia no <span data-t="bairro"></span>, <span data-t="cidade"></span>.</p>
+        <div class="actions">
+          <a class="btn btn-white" href="#servicos">Montar minha comanda</a>
+          <a class="link" href="#pente">Não sei qual pente usar</a>
+        </div>
+      </div>
+      <img class="hero-img" src="img/capa.jpg" alt="Barbeiro passando a máquina na nuca de um cliente" />
+      <div class="pole" aria-hidden="true"></div>
+    </section>
+
+    <section class="pente wrap" id="pente">
+      <div class="pente-head">
+        <h2>Qual é o seu pente?</h2>
+        <p>O número da máquina define o comprimento que fica. Toque para comparar.</p>
+      </div>
+      <div class="pente-tabs" id="penteTabs" role="group" aria-label="Número do pente"></div>
+      <div class="pente-view">
+        <div class="hair" id="hair" aria-hidden="true"></div>
+        <div class="pente-info" aria-live="polite">
+          <p class="mm" id="mm"></p>
+          <p id="penteTexto"></p>
+          <button class="btn btn-blue" id="usarPente" type="button"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="servicos" id="servicos">
+      <div class="wrap serv-grid">
+        <div>
+          <h2>Monte sua comanda</h2>
+          <p class="sub">Marque o que você quer fazer. O total aparece na hora.</p>
+          <ul class="lista" id="lista"></ul>
+        </div>
+        <aside class="comanda" aria-live="polite">
+          <h3>Sua comanda</h3>
+          <ul id="itens"></ul>
+          <div class="total"><span id="tempo"></span><strong id="total"></strong></div>
+          <a class="btn btn-red" href="#agendar">Escolher horário</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap equipe" id="equipe">
+      <h2>Quem vai te atender</h2>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="agendar" id="agendar">
+      <form class="wrap" id="form">
+        <h2>Escolha seu horário</h2>
+        <fieldset><legend>Com quem</legend><div class="opts" id="optBarbeiro"></div></fieldset>
+        <fieldset><legend>Dia</legend><div class="opts" id="optDia"></div></fieldset>
+        <fieldset><legend>Horário preferido</legend><div class="opts" id="optHora"></div></fieldset>
+        <div class="fim">
+          <label for="nome">Seu nome<input id="nome" type="text" autocomplete="given-name" required /></label>
+          <button class="btn btn-white" type="submit">Enviar pelo WhatsApp</button>
+        </div>
+        <p class="aviso" id="aviso" role="alert"></p>
+        <p class="nota">A barbearia confirma o horário pela conversa.</p>
+      </form>
+    </section>
+
+    <section class="galeria" aria-label="Fotos da barbearia">
+      <img src="img/espaco.jpg" alt="Barbeiros atendendo no salão" loading="lazy" />
+      <img src="img/corte1.jpg" alt="Barbeiro penteando um corte degradê" loading="lazy" />
+      <img src="img/corte2.jpg" alt="Finalização de um corte texturizado" loading="lazy" />
+    </section>
+
+    <section class="wrap local" id="local">
+      <div>
+        <h2>Onde fica</h2>
+        <p class="end"><span data-t="endereco"></span><br /><span data-t="bairro"></span>, <span data-t="cidade"></span></p>
+        <p><button class="fone" type="button" id="fone" data-t="telefoneExibido"></button></p>
+        <table><caption class="sr">Horário de funcionamento</caption><tbody id="horas"></tbody></table>
+        <a class="btn btn-blue" id="mapLink" target="_blank" rel="noopener">Abrir no Google Maps</a>
+      </div>
+      <iframe id="mapFrame" title="Mapa da barbearia" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+  </main>
+
+  <footer><div class="pole" aria-hidden="true"></div><div class="wrap"><span>© <span id="ano"></span> <span data-t="nome"></span> Barbearia</span><span>Site demonstrativo com dados fictícios</span></div></footer>
+
+  <a class="barra" id="barra" href="#agendar" hidden><span id="barraTotal"></span><b>Escolher horário</b></a>
+
+  <dialog id="demo" aria-labelledby="demoTitle">
+    <h3 id="demoTitle">É assim que chega no WhatsApp</h3>
+    <p>Este é um modelo demonstrativo. No site final, o WhatsApp da barbearia abre com esta mensagem pronta:</p>
+    <div class="msg" id="demoMsg"></div>
+    <form method="dialog"><button class="btn btn-blue">Entendi</button></form>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Pente Zero">
+  <rect width="64" height="64" rx="14" fill="#1a36d1"/>
+  <path d="M12 14h40v13H12z" fill="#fff"/>
+  <path d="M12 27h5v23h-5zM20.750 27h5v23h-5zM29.500 27h5v23h-5zM38.250 27h5v23h-5z" fill="#fff"/>
+  <path d="M47 27h5v23h-5z" fill="#ff4a3d"/>
+</svg>
