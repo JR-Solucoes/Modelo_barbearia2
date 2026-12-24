@@ -11,7 +11,7 @@ Site demonstrativo com marca e dados fictícios ("Pente Zero"). Não precisa ins
 5. `index.html`: título e descrição para o Google, textos e o aviso "Site demonstrativo" no rodapé.
 
 Com `whatsapp` vazio, o site fica em modo demonstração: a mensagem aparece na tela e nada é enviado.
-Os horários mostrados são os de funcionamento; o site não consulta uma agenda real.
+Os horários respeitam expediente, folgas e a duração total da comanda, mas o site não sabe quais já estão ocupados: a barbearia confirma pelo WhatsApp.
 
 ## Fotos
 

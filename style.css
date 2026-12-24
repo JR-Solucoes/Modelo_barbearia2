@@ -88,6 +88,7 @@ legend { font-weight: 700; margin-bottom: 12px; }
 .opts label:hover span { border-color: #fff; }
 .opts input:checked + span { background: #fff; color: var(--azul-escuro); border-color: #fff; }
 .opts input:focus-visible + span { outline: 3px solid var(--vermelho); outline-offset: 3px; }
+.duracao { margin-bottom: 14px; }
 .fim { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; margin-top: 34px; }
 .fim label { font-weight: 700; flex: 0 1 340px; }
 .fim input { display: block; width: 100%; margin-top: 10px; padding: 13px 16px; border: 2px solid #fff; border-radius: 10px; background: #fff; color: var(--tinta); }

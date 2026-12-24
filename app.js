@@ -34,6 +34,7 @@ function marcar(i, sim) {
   if (sim && s.grupo) escolhidos.forEach(j => { if (CONFIG.servicos[j].grupo === s.grupo) escolhidos.delete(j); });
   sim ? escolhidos.add(i) : escolhidos.delete(i);
   atualizar();
+  atualizarAgenda();
 }
 $("lista").onchange = e => marcar(+e.target.value, e.target.checked);
 const lista = () => [...escolhidos].sort((a, b) => a - b).map(i => CONFIG.servicos[i]);
@@ -59,26 +60,41 @@ $("cards").onclick = e => {
 };
 
 // ---- Agendamento ----
-const opcoes = (nome, itens) => itens.map(([v, t], i) => `<label><input type="radio" name="${nome}" value="${v}" ${i ? "" : "checked"}><span>${t}</span></label>`).join("");
-$("optBarbeiro").innerHTML = opcoes("barbeiro", [["Sem preferência", "Sem preferência"], ...CONFIG.equipe.map(p => [p.nome, p.nome])]);
+const opcoes = (nome, itens, marcado) => itens.map(([v, t]) => `<label><input type="radio" name="${nome}" value="${v}" ${v === marcado ? "checked" : ""}><span>${t}</span></label>`).join("");
+const escolha = nome => new FormData($("form")).get(nome);
+$("optBarbeiro").innerHTML = opcoes("barbeiro", [["Sem preferência", "Sem preferência"], ...CONFIG.equipe.map(p => [p.nome, p.nome])], "Sem preferência");
+// Horários em que a comanda inteira começa e termina dentro do expediente
 function horasDoDia(d) {
-  const h = expediente(d);
-  if (!h) return [];
-  const r = [];
-  for (let m = minutos(h[0]); m < minutos(h[1]); m += 60)
+  const h = expediente(d), dura = Math.max(soma("min"), CONFIG.intervaloMinutos), r = [];
+  if (!h) return r;
+  for (let m = minutos(h[0]); m + dura <= minutos(h[1]); m += CONFIG.intervaloMinutos)
     if (d.toDateString() !== agora.toDateString() || m > minAgora) r.push(`${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`);
   return r;
 }
-const dias = [];
-for (let i = 0; i < 60 && dias.length < 6; i++) {
-  const d = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() + i);
-  if (horasDoDia(d).length) dias.push(d);
-}
 const rotulo = d => `${DIAS[d.getDay()]}, ${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")}`;
-$("optDia").innerHTML = opcoes("dia", dias.map((d, i) => [i, rotulo(d)]));
-const mostrarHoras = i => $("optHora").innerHTML = opcoes("hora", horasDoDia(dias[i]).map(h => [h, h]));
-$("optDia").onchange = e => mostrarHoras(e.target.value);
-if (dias.length) mostrarHoras(0);
+let dias = [];
+function mostrarHoras() {
+  const d = dias.find(d => rotulo(d) === escolha("dia"));
+  $("optHora").innerHTML = opcoes("hora", (d ? horasDoDia(d) : []).map(h => [h, h]), escolha("hora"));
+}
+// Refaz dias e horários quando a comanda muda, mantendo o que ainda couber
+function atualizarAgenda() {
+  const antes = escolha("dia");
+  dias = [];
+  for (let i = 0; i < 60 && dias.length < 6; i++) {
+    const d = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() + i);
+    if (horasDoDia(d).length) dias.push(d);
+  }
+  const nomes = dias.map(rotulo);
+  $("optDia").innerHTML = opcoes("dia", nomes.map(n => [n, n]), nomes.includes(antes) ? antes : nomes[0]);
+  mostrarHoras();
+  $("duracao").textContent = !escolhidos.size ? "Monte a comanda para ver os horários em que ela cabe."
+    : dias.length ? `Sua comanda leva ${tempo(soma("min"))}. Só aparecem horários em que dá tempo de terminar.`
+    : `Sua comanda leva ${tempo(soma("min"))} e não cabe em um dia. Fale com a gente pelo WhatsApp.`;
+}
+$("optDia").onchange = mostrarHoras;
+$("optHora").onchange = () => $("aviso").textContent = "";
+atualizarAgenda();
 
 // Abre o WhatsApp ou, sem número configurado, mostra a mensagem na tela
 function enviarWhats(msg) {
@@ -90,12 +106,12 @@ $("fone").onclick = $("whats").onclick = () => enviarWhats("Olá! Quero agendar 
 $("form").onsubmit = e => {
   e.preventDefault();
   if (!escolhidos.size) return $("aviso").textContent = "Sua comanda está vazia. Marque pelo menos um serviço acima.";
-  const f = new FormData(e.target);
+  if (!escolha("hora")) return $("aviso").textContent = "Escolha um horário.";
   enviarWhats([
     `Olá! Sou ${$("nome").value.trim()} e quero agendar:`,
     ...lista().map(s => `- ${s.nome}: ${reais(s.preco)}`),
     `Total: ${reais(soma("preco"))} (${tempo(soma("min"))})`,
-    `Barbeiro: ${f.get("barbeiro")}`,
-    `Dia: ${rotulo(dias[f.get("dia")])}, às ${f.get("hora")}`,
+    `Barbeiro: ${escolha("barbeiro")}`,
+    `Dia: ${escolha("dia")}, às ${escolha("hora")}`,
   ].join("\n"));
 };

@@ -27,6 +27,7 @@ const CONFIG = {
   ],
   // Feriados e folgas (AAAA-MM-DD): não aparecem no agendamento
   folgas: ["2026-12-25", "2027-01-01"],
+  intervaloMinutos: 30, // de quanto em quanto tempo aparece um horário
 
   // Do mesmo "grupo", o cliente só pode escolher um (ex.: um tipo de corte)
   servicos: [
